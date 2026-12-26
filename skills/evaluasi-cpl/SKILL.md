@@ -7,13 +7,15 @@ description: Mengolah nilai mahasiswa menjadi ketercapaian Sub-CPMK, CPMK, dan C
 
 Skrip ada di `${CLAUDE_SKILL_DIR}/../perangkat-obe/scripts/`. Diperlukan `mk.json` mata kuliah. Bila belum ada, susun dari RPS dan rencana asesmen pengguna mengikuti `${CLAUDE_SKILL_DIR}/../perangkat-obe/references/skema.md`.
 
+**Gerbang keputusan.** Jangan langsung memakai nilai, RPS, atau `hasil.json` dari Google Drive, konektor lain, berkas proyek, folder komputer, atau percakapan lama. Tanya dulu apakah boleh dicari (kecuali pengguna sendiri yang memintanya), cari berdasarkan nama saja, tampilkan nama, lokasi, dan tanggalnya, lalu tunggu pengguna memilih. Buka hanya yang dipilih. Berkas yang diunggah di percakapan ini boleh langsung dibaca.
+
 ## Mata kuliah
 
 1. **Masukkan nilai.** Bila pengguna sudah mengisi buku nilai dari plugin ini, langsung ke langkah 3. Bila nilainya di berkas lain, ubah ke CSV dengan kolom `NIM,Nama` dan satu kolom per asesmen dan Sub-CPMK, misalnya `UTS:Sub-1.2`, skala 0-100.
    - Bila hanya ada satu nilai per asesmen, pakai nama kolom `UTS`. Beri tahu pengguna bahwa nilai itu disalin ke semua Sub-CPMK dalam asesmen tersebut, sehingga capaiannya tidak bisa dibedakan. Bila ada skor per butir soal, hitung per Sub-CPMK dari kisi-kisi.
    - Sel kosong tetap kosong. Jangan mengisinya dengan 0, rata-rata, atau perkiraan. Tanyakan apakah kosong berarti tidak mengumpulkan atau belum dinilai.
 2. `python3 .../buku_nilai.py mk.json --nilai nilai.csv --keluar 07-Buku-Nilai.xlsx`. Baca setiap baris PERHATIAN.
-3. `python3 .../portofolio.py mk.json 07-Buku-Nilai.xlsx --keluar 08-Portofolio.docx --hasil hasil.json`
+3. `python3 .../portofolio.py mk.json 07-Buku-Nilai.xlsx --keluar 08-Portofolio.pdf --hasil hasil.json`. Portofolio ditulis sebagai LaTeX lalu dikompilasi menjadi PDF; tambahkan `--word` bila perlu disunting.
 4. **Analisis.** Tunjukkan CPMK dan Sub-CPMK yang belum tercapai, asesmen mana yang menurunkannya, dan berapa mahasiswa yang bernilai 0. Lalu tanyakan penyebabnya kepada dosen. Angka menunjukkan letak masalah, bukan sebabnya, jadi jangan menulis penyebab yang tidak disampaikan dosen. Usulan tindakan boleh diberikan sebagai pilihan.
 5. Tulis jawaban dosen ke `evaluasi.json`, lalu jalankan langkah 3 lagi dengan `--evaluasi evaluasi.json`:
 

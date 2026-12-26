@@ -5,10 +5,12 @@ hasil.json hanya berisi angka kelas, tanpa nama dan NIM, untuk direkap di tingka
 """
 import argparse
 import json
+import os
 from collections import Counter
 
 from openpyxl import load_workbook
 
+import latex
 import obe
 import word
 from obe import angka
@@ -122,7 +124,8 @@ if __name__ == "__main__":
     p.add_argument("mk")
     p.add_argument("buku", help="buku nilai yang sudah diisi")
     p.add_argument("--evaluasi", help="evaluasi.json berisi analisis dan tindak lanjut dari dosen")
-    p.add_argument("--keluar", default="08-Portofolio.docx")
+    p.add_argument("--keluar", default="08-Portofolio.pdf")
+    p.add_argument("--word", action="store_true", help="buat juga berkas Word untuk disunting")
     p.add_argument("--hasil", default="hasil.json")
     a = p.parse_args()
     d = obe.muat(a.mk)
@@ -132,7 +135,8 @@ if __name__ == "__main__":
     ambang, target, huruf = atur(a.buku, d)
     h, akhir, sebar, butir = hitung(d, kol, orang, ambang, target, huruf)
     ev = json.load(open(a.evaluasi, encoding="utf-8")) if a.evaluasi else {}
-    dokumen(d, h, akhir, sebar, butir, ambang, target, ev, len(orang)).save(a.keluar)
+    dasar, akhiran = os.path.splitext(a.keluar)
+    latex.simpan(dokumen(d, h, akhir, sebar, butir, ambang, target, ev, len(orang)), dasar, a.word or akhiran == ".docx")
     bobot = obe.bobot_cpl(d)
     with open(a.hasil, "w", encoding="utf-8") as f:
         json.dump({"mk": d["mk"].get("nama"), "kode": d["mk"].get("kode"), "sks": sum(obe.sks(d)), "tahun_akademik": d["mk"].get("tahun_akademik"),
@@ -144,4 +148,4 @@ if __name__ == "__main__":
     kurang = len(orang) - len(akhir)
     if kurang:
         print(f"PERHATIAN {kurang} mahasiswa nilainya belum lengkap dan tidak dihitung di capaian yang datanya kosong")
-    print("Dibuat:", a.keluar, "dan", a.hasil)
+    print("Dibuat:", a.hasil)

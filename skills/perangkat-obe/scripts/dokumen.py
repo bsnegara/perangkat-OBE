@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Membuat dokumen Word perangkat OBE dari mk.json.
+"""Membuat dokumen perangkat OBE dari mk.json: LaTeX, lalu PDF (Word bila diminta).
 
 Keluaran: RPS, kontrak kuliah, rencana tugas, rubrik, kisi-kisi dan soal, jurnal perkuliahan.
 """
@@ -7,6 +7,7 @@ import argparse
 import os
 import sys
 
+import latex
 import obe
 import word
 from obe import angka, daftar
@@ -384,6 +385,7 @@ if __name__ == "__main__":
     p.add_argument("mk")
     p.add_argument("--keluar", default="perangkat", help="folder keluaran")
     p.add_argument("--jenis", nargs="+", choices=PILIHAN, default=PILIHAN)
+    p.add_argument("--word", action="store_true", help="buat juga berkas Word untuk disunting")
     p.add_argument("--paksa", action="store_true", help="tetap buat walau masih ada yang SALAH")
     a = p.parse_args()
     d = obe.muat(a.mk)
@@ -396,6 +398,4 @@ if __name__ == "__main__":
         if j in ("tugas", "rubrik", "kisi") and not d[j]:
             print(f"Dilewati: {j} belum ada isinya")
             continue
-        f = os.path.join(a.keluar, NAMA[j] + ".docx")
-        globals()[j](d).save(f)
-        print("Dibuat:", f)
+        latex.simpan(globals()[j](d), os.path.join(a.keluar, NAMA[j]), a.word)

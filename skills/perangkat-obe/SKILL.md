@@ -7,9 +7,18 @@ description: Menyusun perangkat mata kuliah berbasis OBE (Outcome-Based Educatio
 
 Semua dokumen dibuat dari satu berkas `mk.json`, sehingga kode, bobot, dan minggu selalu sama. Kerjakan dari awal sampai dokumen jadi. Dosen memeriksa hasilnya, bukan mengisi formulir satu per satu.
 
-Skrip ada di `${CLAUDE_SKILL_DIR}/scripts/` dan tidak memerlukan internet. Bila `python-docx` atau `openpyxl` belum ada, pasang dengan `pip install python-docx openpyxl`.
+Skrip ada di `${CLAUDE_SKILL_DIR}/scripts/` dan tidak memerlukan internet. Bila `python-docx` atau `openpyxl` belum ada, pasang dengan `pip install python-docx openpyxl`. PDF dibuat lewat LaTeX (`xelatex` atau `pdflatex`).
 
 ## 1. Kumpulkan bahan
+
+**Gerbang keputusan.** Berkas yang diunggah di percakapan ini boleh langsung dibaca. Google Drive, konektor lain, berkas proyek, folder komputer, dan percakapan lama tidak boleh langsung dipakai:
+
+1. Tanya dulu apakah pengguna ingin Claude mencari di sana. Lewati langkah ini bila pengguna sendiri yang memintanya.
+2. Cari berdasarkan nama saja, lalu tampilkan yang ditemukan: nama berkas, lokasi, tanggal ubah, dan rencana pemakaiannya (sumber CPL, templat, isi RPS lama, atau nilai).
+3. Berhenti dan minta pengguna memilih: berkas mana yang dipakai, atau tidak memakai satu pun.
+4. Buka dan pakai hanya yang dipilih. Bila isinya ternyata lama, bertentangan, atau milik mata kuliah lain, tanyakan lagi sebelum dipakai.
+
+Permintaan "kerjakan semuanya" tidak melewati gerbang ini. Di laporan akhir, sebutkan berkas luar yang dipakai.
 
 Baca dulu semua yang diunggah: RPS lama, dokumen kurikulum, templat kampus, silabus. Lalu tanyakan dalam satu pesan hanya yang belum ada dan tidak bisa ditebak:
 
@@ -50,9 +59,15 @@ Perbaiki semua SALAH. Untuk PERHATIAN, perbaiki atau jelaskan alasannya. Setelah
     python3 ${CLAUDE_SKILL_DIR}/scripts/dokumen.py mk.json --keluar perangkat
     python3 ${CLAUDE_SKILL_DIR}/scripts/buku_nilai.py mk.json --keluar perangkat/07-Buku-Nilai.xlsx
 
+Setiap dokumen ditulis dulu sebagai LaTeX di `perangkat/latex/`, lalu dikompilasi menjadi PDF. PDF adalah hasil akhirnya; buku nilai tetap Excel karena berisi rumus. Tambahkan `--word` bila pengguna perlu menyunting atau kampus meminta Word.
+
+- Bila muncul `PDF GAGAL`, baca pesannya, perbaiki isi `mk.json`, lalu ulangi. Bila LaTeX tidak terpasang, serahkan Word yang dibuat sebagai gantinya beserta berkas `.tex`, dan katakan terus terang bahwa PDF belum dibuat. Berkas `.tex` bisa dikompilasi di Overleaf.
+- Perbaikan isi dilakukan di `mk.json`, bukan di `.tex`, karena `.tex` ditimpa setiap kali dibuat ulang.
+- Rumus ditulis di antara `\\(` dan `\\)` di dalam JSON, misalnya `"Hitung \\(\\bar{x}\\)"`. Di Word rumus itu tampil sebagai kode.
+
 Untuk sebagian saja, pakai `--jenis rps kontrak tugas rubrik kisi jurnal`. Daftar mahasiswa bisa dimasukkan lewat `--nilai daftar.csv` dengan kolom `NIM,Nama`.
 
-Bila LibreOffice tersedia, ubah RPS ke PDF lalu lihat halamannya sebelum diserahkan. Serahkan semua dokumen beserta `mk.json`, dan minta pengguna menyimpannya untuk revisi, semester berikutnya, dan pengolahan nilai.
+Lihat halaman PDF sebelum diserahkan, dan tindak lanjuti semua PERHATIAN dari skrip, misalnya teks yang melewati kolom. Serahkan semua dokumen beserta `mk.json`, dan minta pengguna menyimpannya untuk revisi, semester berikutnya, dan pengolahan nilai.
 
 ## Memeriksa RPS yang sudah ada
 
