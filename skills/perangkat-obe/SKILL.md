@@ -20,12 +20,17 @@ Skrip ada di `${CLAUDE_SKILL_DIR}/scripts/` dan tidak memerlukan internet. Bila 
 
 Permintaan "kerjakan semuanya" tidak melewati gerbang ini. Di laporan akhir, sebutkan berkas luar yang dipakai.
 
-Baca dulu semua yang diunggah: RPS lama, dokumen kurikulum, templat kampus, silabus. Lalu tanyakan dalam satu pesan hanya yang belum ada dan tidak bisa ditebak:
+Baca dulu semua yang diunggah: formulir bahan, RPS lama, dokumen kurikulum, templat kampus, silabus. Isi `mk.json` hanya dengan yang benar-benar ada di sana, lalu lihat kelengkapannya:
 
-- Nama mata kuliah, sks teori dan praktik, semester, prodi dan jenjang
-- CPL prodi yang dibebankan pada mata kuliah ini
-- Templat RPS kampus, bila ada
-- Batas nilai huruf serta ambang dan target ketercapaian menurut prodi
+    python3 ${CLAUDE_SKILL_DIR}/scripts/bahan.py mk.json
+
+- **BELUM** berarti belum ada; **TANYA** berarti tidak terlihat dari `mk.json`, jadi periksa di berkas pengguna atau tanyakan.
+- Tunjukkan ringkasannya kepada pengguna: yang sudah ada, yang Wajib tetapi belum ada, dan yang akan diisi Claude atau nilai contoh.
+- Tanyakan dalam satu pesan: semua yang Wajib dan belum ada, lalu yang Disarankan dan tidak bisa ditebak. Jangan menanyakan yang Opsional satu per satu.
+
+Yang Wajib untuk RPS: nama mata kuliah, sks teori dan praktik, semester, prodi dan jenjang, serta CPL resmi yang dibebankan. Bila pengguna bertanya apa saja yang perlu disiapkan, atau belum punya bahan apa pun, berikan formulirnya:
+
+    python3 ${CLAUDE_SKILL_DIR}/scripts/bahan.py --keluar Formulir-Bahan-Dosen
 
 Bila pengguna ingin langsung jadi, lanjutkan dengan asumsi dan tandai:
 

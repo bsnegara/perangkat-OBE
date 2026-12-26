@@ -17,6 +17,16 @@ Plugin Claude untuk dosen Indonesia. Anda memberi nama mata kuliah, sks, dan CPL
 
 **Hasil akhir:** setiap dokumen ditulis sebagai LaTeX lalu dikompilasi menjadi PDF. Berkas `.tex` ikut disertakan. Minta "buat juga versi Word" bila perlu disunting. Bila LaTeX tidak tersedia, plugin membuat Word dan `.tex` yang bisa dikompilasi di Overleaf.
 
+**Bahan yang disiapkan dosen:** [unduh formulirnya](formulir/Formulir-Bahan-Dosen.docx), isi yang Anda punya, lalu unggah ke Claude.
+
+| Tingkat | Untuk menyusun RPS dan perangkatnya |
+| --- | --- |
+| Wajib | Nama mata kuliah, sks teori dan praktik, semester, prodi dan jenjang, serta kode dan bunyi CPL dari dokumen kurikulum |
+| Disarankan | Templat RPS kampus, RPS lama, bahan kajian, pustaka utama, jenis dan bobot asesmen, kalender akademik, batas nilai huruf, ambang dan target capaian, aturan kelas, fasilitas, nama pengampu dan pejabat pengesah |
+| Opsional | CPMK dan Sub-CPMK yang sudah ditetapkan, rubrik dan soal lama, ide tugas, logo, aturan pemakaian AI, hasil evaluasi sebelumnya |
+
+Di akhir semester, siapkan nilai mahasiswa (sebaiknya per Sub-CPMK atau per butir soal), arti nilai yang kosong, penyebab capaian yang rendah, dan rencana perbaikannya. Untuk rekap prodi, siapkan `hasil.json` dari setiap mata kuliah.
+
 **Mulai:** unggah RPS lama atau daftar CPL, lalu tulis salah satu:
 
 - "Buatkan perangkat OBE lengkap untuk mata kuliah Basis Data, 3 sks, semester 3."

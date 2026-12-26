@@ -317,7 +317,7 @@ PEMBUKA = r"""%% Dibuat otomatis oleh plugin Perangkat OBE. Kompilasi dua kali d
 %(arab)s
 \definecolor{tinta}{HTML}{142B3A}
 \newcommand{\huruf}[1]{\fontsize{#1}{\dimexpr #1pt*6/5\relax}\selectfont}
-\newcommand{\kotak}{\fbox{\rule{0pt}{0.9ex}\rule{0.9ex}{0pt}}}
+\newcommand{\kotak}{\fbox{\rule{0pt}{0.9ex}\rule{0.9ex}{0pt}}\hspace{0.3em}}
 \makeatletter
 \newcommand{\garisatas}[2]{\dimen0=\ht\@arstrutbox \ifdim\dimen0<#1\dimen0=#1\fi\smash{\llap{\raise\dimen0\hbox{#2}}}}
 \newcommand{\ruas}[1]{\rule{#1}{\arrayrulewidth}}

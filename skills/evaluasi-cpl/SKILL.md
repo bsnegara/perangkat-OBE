@@ -9,6 +9,14 @@ Skrip ada di `${CLAUDE_SKILL_DIR}/../perangkat-obe/scripts/`. Diperlukan `mk.jso
 
 **Gerbang keputusan.** Jangan langsung memakai nilai, RPS, atau `hasil.json` dari Google Drive, konektor lain, berkas proyek, folder komputer, atau percakapan lama. Tanya dulu apakah boleh dicari (kecuali pengguna sendiri yang memintanya), cari berdasarkan nama saja, tampilkan nama, lokasi, dan tanggalnya, lalu tunggu pengguna memilih. Buka hanya yang dipilih. Berkas yang diunggah di percakapan ini boleh langsung dibaca.
 
+## Bahan dari dosen
+
+- **Wajib:** buku nilai plugin ini atau daftar nilai (NIM, Nama, satu kolom per asesmen), arti nilai kosong, penyebab capaian yang belum tercapai, dan rencana perbaikan beserta penanggung jawab, waktu, dan buktinya.
+- **Disarankan:** nilai per Sub-CPMK atau skor per butir soal, `mk.json`, serta hasil tindak lanjut semester lalu.
+- **Rekap prodi:** `hasil.json` dari setiap mata kuliah, target CPL, dan rumus prodi.
+
+Sebutkan yang belum ada di awal, bukan setelah portofolio jadi. Penyebab dan rencana perbaikan ditanyakan setelah hasil hitungan terlihat.
+
 ## Mata kuliah
 
 1. **Masukkan nilai.** Bila pengguna sudah mengisi buku nilai dari plugin ini, langsung ke langkah 3. Bila nilainya di berkas lain, ubah ke CSV dengan kolom `NIM,Nama` dan satu kolom per asesmen dan Sub-CPMK, misalnya `UTS:Sub-1.2`, skala 0-100.
