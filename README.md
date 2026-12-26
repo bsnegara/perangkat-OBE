@@ -1,6 +1,6 @@
 # Perangkat OBE
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25655221.svg)](https://doi.org/10.5281/zenodo.25655221)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25658507.svg)](https://doi.org/10.5281/zenodo.25658507)
 
 ![Perangkat OBE](gambar/sampul.png)
 
@@ -53,6 +53,6 @@ Di akhir semester, siapkan nilai mahasiswa (sebaiknya per Sub-CPMK atau per buti
 
 CPL, nama, dan nilai di folder contoh adalah buatan.
 
-**Sitasi:** Benny Sukma Negara. (2026). *Perangkat OBE* (Versi 1.2.0) [Perangkat lunak]. Zenodo. https://doi.org/10.5281/zenodo.25655221
+**Sitasi:** Benny Sukma Negara. (2026). *Perangkat OBE* (Versi 1.3.0) [Perangkat lunak]. Zenodo. https://doi.org/10.5281/zenodo.25658507
 
 **Lisensi:** [MIT](LICENSE), hak cipta 2026 Benny Sukma Negara. Proyek mandiri, bukan produk resmi Anthropic.
