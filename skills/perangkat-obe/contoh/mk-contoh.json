@@ -1,0 +1,887 @@
+{
+ "format": "dikti",
+ "institusi": {
+  "perguruan_tinggi": "Universitas Contoh",
+  "fakultas": "Fakultas Sains dan Teknologi",
+  "prodi": "Teknik Informatika",
+  "jenjang": "S1"
+ },
+ "mk": {
+  "nama": "Data Mining",
+  "kode": "TIF0000",
+  "rumpun": "Kecerdasan Buatan dan Sains Data",
+  "sks_teori": 3,
+  "sks_praktik": 0,
+  "semester": "6",
+  "tahun_akademik": "2026/2027 Genap",
+  "tanggal": "26 Desember 2026",
+  "jumlah_minggu": 16,
+  "pengembang": "Dosen Contoh A",
+  "koordinator": "Dosen Contoh B",
+  "kaprodi": "Dosen Contoh C",
+  "pengampu": [
+   "Dosen Contoh A",
+   "Dosen Contoh B"
+  ],
+  "prasyarat": "Statistika dan Probabilitas; Pemrograman Python",
+  "deskripsi": "Mata kuliah ini melatih mahasiswa menemukan pola yang berguna dari data. Mahasiswa merumuskan masalah, menyiapkan data, membangun aturan asosiasi, model klasifikasi, dan klaster, lalu menilai apakah hasilnya layak dipakai. Di akhir semester mahasiswa menyelesaikan satu proyek kelompok dengan data nyata.",
+  "lms": "(alamat LMS)",
+  "media_lunak": "Python, Jupyter, scikit-learn, mlxtend",
+  "media_keras": "Laptop, proyektor"
+ },
+ "sumber_cpl": "CONTOH buatan untuk peragaan plugin, bukan CPL prodi mana pun",
+ "cpl": [
+  {
+   "kode": "CPL-1",
+   "teks": "Mampu menerapkan matematika, statistika, dan ilmu komputer untuk menyelesaikan masalah komputasi."
+  },
+  {
+   "kode": "CPL-2",
+   "teks": "Mampu merancang, membangun, dan mengevaluasi solusi berbasis data bagi organisasi atau masyarakat."
+  },
+  {
+   "kode": "CPL-3",
+   "teks": "Mampu bekerja dalam tim dan menyampaikan hasil kerja secara lisan dan tertulis dengan menjunjung etika."
+  }
+ ],
+ "cpmk": [
+  {
+   "kode": "CPMK-1",
+   "teks": "Menerapkan perumusan masalah dan penyiapan data sesuai kebutuhan analisis.",
+   "cpl": [
+    "CPL-1"
+   ],
+   "level": "C3"
+  },
+  {
+   "kode": "CPMK-2",
+   "teks": "Mengevaluasi model asosiasi, klasifikasi, dan klaster dengan ukuran kinerja yang sesuai.",
+   "cpl": [
+    "CPL-1",
+    "CPL-2"
+   ],
+   "level": "C5"
+  },
+  {
+   "kode": "CPMK-3",
+   "teks": "Menghasilkan solusi data mining secara berkelompok dan mempertanggungjawabkannya.",
+   "cpl": [
+    "CPL-2",
+    "CPL-3"
+   ],
+   "level": "C6"
+  }
+ ],
+ "sub": [
+  {
+   "kode": "Sub-1.1",
+   "cpmk": "CPMK-1",
+   "level": "C3",
+   "teks": "Merumuskan masalah nyata menjadi tugas data mining mengikuti alur CRISP-DM.",
+   "indikator": [
+    "Ketepatan memilih tugas data mining untuk suatu masalah",
+    "Kejelasan ukuran keberhasilan yang dirumuskan"
+   ]
+  },
+  {
+   "kode": "Sub-1.2",
+   "cpmk": "CPMK-1",
+   "level": "C3",
+   "teks": "Menerapkan pembersihan, transformasi, dan seleksi fitur pada data nyata.",
+   "indikator": [
+    "Ketepatan menangani data hilang dan pencilan",
+    "Alasan pemilihan transformasi dan fitur"
+   ]
+  },
+  {
+   "kode": "Sub-2.1",
+   "cpmk": "CPMK-2",
+   "level": "C4",
+   "teks": "Menganalisis aturan asosiasi berdasarkan support, confidence, dan lift.",
+   "indikator": [
+    "Kebenaran perhitungan support, confidence, dan lift",
+    "Ketepatan membedakan aturan yang berguna dan yang kebetulan"
+   ]
+  },
+  {
+   "kode": "Sub-2.2",
+   "cpmk": "CPMK-2",
+   "level": "C5",
+   "teks": "Mengevaluasi model klasifikasi dengan validasi silang dan ukuran kinerja yang sesuai.",
+   "indikator": [
+    "Ketepatan memilih ukuran kinerja pada data tidak seimbang",
+    "Kemampuan menemukan kebocoran data"
+   ]
+  },
+  {
+   "kode": "Sub-2.3",
+   "cpmk": "CPMK-2",
+   "level": "C5",
+   "teks": "Mengevaluasi hasil pengelompokan dan menentukan jumlah klaster yang tepat.",
+   "indikator": [
+    "Ketepatan memakai silhouette atau metode siku",
+    "Kejelasan penafsiran profil klaster"
+   ]
+  },
+  {
+   "kode": "Sub-3.1",
+   "cpmk": "CPMK-3",
+   "level": "C6",
+   "teks": "Merancang dan membangun solusi data mining untuk satu masalah nyata.",
+   "indikator": [
+    "Kesesuaian rancangan dengan masalah",
+    "Hasil dapat diulang dari kode yang diserahkan"
+   ]
+  },
+  {
+   "kode": "Sub-3.2",
+   "cpmk": "CPMK-3",
+   "level": "C5",
+   "teks": "Mempertahankan hasil proyek secara lisan dan tertulis beserta batas etisnya.",
+   "indikator": [
+    "Kejelasan laporan dan presentasi",
+    "Ketepatan menjawab pertanyaan",
+    "Pembahasan privasi dan bias data"
+   ]
+  }
+ ],
+ "bahan_kajian": [
+  "Alur CRISP-DM dan perumusan masalah",
+  "Penyiapan data",
+  "Aturan asosiasi",
+  "Klasifikasi dan evaluasi model",
+  "Pengelompokan",
+  "Proyek dan etika data"
+ ],
+ "asesmen": [
+  {
+   "kode": "T1",
+   "nama": "Tugas 1: rumusan masalah dan penyiapan data",
+   "bentuk": "Tugas individu",
+   "teknik": "Unjuk kerja, rubrik analitik",
+   "minggu": 6,
+   "bobot": {
+    "Sub-1.1": 5,
+    "Sub-1.2": 10
+   }
+  },
+  {
+   "kode": "K1",
+   "nama": "Kuis 1: aturan asosiasi",
+   "bentuk": "Kuis",
+   "teknik": "Tes tertulis",
+   "minggu": 7,
+   "bobot": {
+    "Sub-2.1": 5
+   }
+  },
+  {
+   "kode": "UTS",
+   "nama": "Ujian Tengah Semester",
+   "bentuk": "Ujian tertulis",
+   "teknik": "Tes uraian, pedoman penskoran",
+   "minggu": 8,
+   "bobot": {
+    "Sub-1.1": 5,
+    "Sub-1.2": 10,
+    "Sub-2.1": 10
+   }
+  },
+  {
+   "kode": "T2",
+   "nama": "Tugas 2: perbandingan model klasifikasi",
+   "bentuk": "Tugas individu",
+   "teknik": "Unjuk kerja, rubrik analitik",
+   "minggu": 12,
+   "bobot": {
+    "Sub-2.2": 10
+   }
+  },
+  {
+   "kode": "K2",
+   "nama": "Kuis 2: klaster",
+   "bentuk": "Kuis",
+   "teknik": "Tes tertulis",
+   "minggu": 14,
+   "bobot": {
+    "Sub-2.3": 5
+   }
+  },
+  {
+   "kode": "PRJ",
+   "nama": "Proyek kelompok",
+   "bentuk": "Proyek",
+   "teknik": "Produk dan presentasi, rubrik analitik",
+   "minggu": 15,
+   "bobot": {
+    "Sub-3.1": 15,
+    "Sub-3.2": 10
+   }
+  },
+  {
+   "kode": "UAS",
+   "nama": "Ujian Akhir Semester",
+   "bentuk": "Ujian tertulis",
+   "teknik": "Tes uraian, pedoman penskoran",
+   "minggu": 16,
+   "bobot": {
+    "Sub-2.2": 8,
+    "Sub-2.3": 7
+   }
+  }
+ ],
+ "mingguan": [
+  {
+   "minggu": 1,
+   "sub": [
+    "Sub-1.1"
+   ],
+   "kriteria": "Ketepatan dan kelengkapan penjelasan",
+   "bentuk": "Kuliah",
+   "metode": "Diskusi",
+   "luring": [
+    "Diskusi kasus: keputusan apa yang bisa dibantu data?"
+   ],
+   "daring": [],
+   "mandiri": [
+    "Membaca bab 1"
+   ],
+   "kolaboratif": [
+    "Mencari satu masalah nyata di sekitar kampus"
+   ],
+   "media": [
+    "Slide",
+    "Python, scikit-learn",
+    "LMS"
+   ],
+   "materi": [
+    "Kontrak kuliah",
+    "Data, informasi, dan pola",
+    "Contoh kasus data mining"
+   ],
+   "pustaka": [
+    1,
+    2
+   ]
+  },
+  {
+   "minggu": "2-3",
+   "sub": [
+    "Sub-1.1"
+   ],
+   "kriteria": "Ketepatan dan kelengkapan penjelasan",
+   "bentuk": "Kuliah",
+   "metode": "Studi kasus",
+   "luring": [
+    "Membedah satu kasus dari masalah sampai penerapan"
+   ],
+   "daring": [
+    "Forum: tanggapi rumusan masalah teman"
+   ],
+   "mandiri": [
+    "Menulis rumusan masalah satu halaman"
+   ],
+   "kolaboratif": [
+    "Saling menelaah rumusan masalah"
+   ],
+   "media": [
+    "Slide",
+    "Python, scikit-learn",
+    "LMS"
+   ],
+   "materi": [
+    "Enam tahap CRISP-DM",
+    "Jenis tugas data mining",
+    "Ukuran keberhasilan"
+   ],
+   "pustaka": [
+    1,
+    4
+   ]
+  },
+  {
+   "minggu": "4-6",
+   "sub": [
+    "Sub-1.2"
+   ],
+   "kriteria": "Ketepatan langkah dan alasan",
+   "bentuk": "Kuliah",
+   "metode": "Pembelajaran berbasis masalah",
+   "luring": [
+    "Latihan terbimbing dengan data kotor"
+   ],
+   "daring": [
+    "Kuis latihan di LMS"
+   ],
+   "mandiri": [
+    "Mengerjakan Tugas 1"
+   ],
+   "kolaboratif": [
+    "Membandingkan dua cara menangani data hilang"
+   ],
+   "media": [
+    "Slide",
+    "Python, scikit-learn",
+    "LMS"
+   ],
+   "materi": [
+    "Eksplorasi data",
+    "Data hilang dan pencilan",
+    "Normalisasi, pengodean, seleksi fitur"
+   ],
+   "pustaka": [
+    1,
+    3
+   ]
+  },
+  {
+   "minggu": 7,
+   "sub": [
+    "Sub-2.1"
+   ],
+   "kriteria": "Kebenaran hitungan dan penafsiran",
+   "bentuk": "Kuliah",
+   "metode": "Demonstrasi dan latihan",
+   "luring": [
+    "Menghitung aturan dengan tangan, lalu dengan mlxtend"
+   ],
+   "daring": [],
+   "mandiri": [
+    "Mengulang latihan hitung"
+   ],
+   "kolaboratif": [
+    "Memilih tiga aturan yang layak dipakai toko"
+   ],
+   "media": [
+    "Slide",
+    "Python, scikit-learn",
+    "LMS"
+   ],
+   "materi": [
+    "Support, confidence, lift",
+    "Algoritma Apriori"
+   ],
+   "pustaka": [
+    1,
+    3
+   ]
+  },
+  {
+   "minggu": 8,
+   "evaluasi": "Ujian Tengah Semester",
+   "sub": [
+    "Sub-1.1",
+    "Sub-1.2",
+    "Sub-2.1"
+   ]
+  },
+  {
+   "minggu": "9-10",
+   "sub": [
+    "Sub-2.2"
+   ],
+   "kriteria": "Ketepatan dan kelengkapan penjelasan",
+   "bentuk": "Kuliah",
+   "metode": "Demonstrasi dan latihan",
+   "luring": [
+    "Membangun tiga model pada data yang sama"
+   ],
+   "daring": [
+    "Video penjelasan algoritma sebelum kelas"
+   ],
+   "mandiri": [
+    "Mengulang percobaan dengan data lain"
+   ],
+   "kolaboratif": [
+    "Membandingkan hasil antarkelompok"
+   ],
+   "media": [
+    "Slide",
+    "Python, scikit-learn",
+    "LMS"
+   ],
+   "materi": [
+    "Pohon keputusan, KNN, Naive Bayes",
+    "Data latih, validasi, dan uji"
+   ],
+   "pustaka": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "minggu": "11-12",
+   "sub": [
+    "Sub-2.2",
+    "Sub-3.1"
+   ],
+   "kriteria": "Ketepatan ukuran kinerja dan alasannya",
+   "bentuk": "Kuliah",
+   "metode": "Pembelajaran berbasis proyek",
+   "luring": [
+    "Mencari kesalahan pada kode yang bocor datanya",
+    "Konsultasi rancangan proyek"
+   ],
+   "daring": [],
+   "mandiri": [
+    "Mengerjakan Tugas 2"
+   ],
+   "kolaboratif": [
+    "Menyusun rancangan proyek"
+   ],
+   "media": [
+    "Slide",
+    "Python, scikit-learn",
+    "LMS"
+   ],
+   "materi": [
+    "Precision, recall, F1, ROC",
+    "Kebocoran data",
+    "Merancang proyek"
+   ],
+   "pustaka": [
+    1,
+    2
+   ]
+  },
+  {
+   "minggu": "13-14",
+   "sub": [
+    "Sub-2.3",
+    "Sub-3.1"
+   ],
+   "kriteria": "Ketepatan evaluasi dan penafsiran",
+   "bentuk": "Kuliah",
+   "metode": "Pembelajaran berbasis proyek",
+   "luring": [
+    "Mengelompokkan data pelanggan dan menamai klasternya",
+    "Konsultasi proyek"
+   ],
+   "daring": [
+    "Forum: bandingkan jumlah klaster"
+   ],
+   "mandiri": [
+    "Latihan evaluasi klaster"
+   ],
+   "kolaboratif": [
+    "Mengerjakan proyek"
+   ],
+   "media": [
+    "Slide",
+    "Python, scikit-learn",
+    "LMS"
+   ],
+   "materi": [
+    "K-Means dan DBSCAN",
+    "Silhouette dan metode siku",
+    "Penafsiran profil klaster"
+   ],
+   "pustaka": [
+    1,
+    3
+   ]
+  },
+  {
+   "minggu": 15,
+   "sub": [
+    "Sub-3.2"
+   ],
+   "kriteria": "Rubrik proyek",
+   "bentuk": "Seminar",
+   "metode": "Presentasi dan tanya jawab",
+   "luring": [
+    "Presentasi 10 menit dan tanya jawab per kelompok"
+   ],
+   "daring": [],
+   "mandiri": [
+    "Memperbaiki laporan sesuai masukan"
+   ],
+   "kolaboratif": [
+    "Menyiapkan presentasi"
+   ],
+   "media": [
+    "Slide",
+    "Python, scikit-learn",
+    "LMS"
+   ],
+   "materi": [
+    "Presentasi proyek",
+    "Privasi, bias, dan izin memakai data"
+   ],
+   "pustaka": [
+    2,
+    5
+   ]
+  },
+  {
+   "minggu": 16,
+   "evaluasi": "Ujian Akhir Semester",
+   "sub": [
+    "Sub-2.2",
+    "Sub-2.3"
+   ]
+  }
+ ],
+ "pustaka": {
+  "utama": [
+   "Han, J., Kamber, M., & Pei, J. (2012). Data Mining: Concepts and Techniques (3rd ed.). Morgan Kaufmann.",
+   "Aggarwal, C. C. (2015). Data Mining: The Textbook. Springer.",
+   "Tan, P.-N., Steinbach, M., Karpatne, A., & Kumar, V. (2019). Introduction to Data Mining (2nd ed.). Pearson."
+  ],
+  "pendukung": [
+   "Chapman, P., dkk. (2000). CRISP-DM 1.0: Step-by-step data mining guide. SPSS.",
+   "Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi."
+  ]
+ },
+ "tugas": [
+  {
+   "asesmen": "T1",
+   "judul": "Dari masalah nyata ke data siap pakai",
+   "deskripsi": "Pilih satu masalah nyata dan satu himpunan data terbuka. Rumuskan tugas data mining-nya, lalu siapkan datanya sampai siap dimodelkan.",
+   "metode": [
+    "Tulis rumusan masalah dan ukuran keberhasilan",
+    "Periksa data hilang, pencilan, dan duplikat",
+    "Lakukan transformasi dan seleksi fitur",
+    "Jelaskan alasan setiap keputusan"
+   ],
+   "luaran": "Notebook Python yang bisa dijalankan ulang dan ringkasan paling banyak dua halaman (PDF).",
+   "jadwal": "Dibagikan minggu ke-4, dikumpulkan akhir minggu ke-6",
+   "rujukan": [
+    1,
+    4
+   ],
+   "rubrik": "R1",
+   "aturan_ai": "Boleh untuk mencari kesalahan kode. Tuliskan alat dan bagian yang dibantu. Alasan keputusan ditulis sendiri."
+  },
+  {
+   "asesmen": "T2",
+   "judul": "Model mana yang layak dipakai?",
+   "deskripsi": "Bandingkan sedikitnya tiga model klasifikasi pada data yang kelasnya tidak seimbang, lalu rekomendasikan satu.",
+   "metode": [
+    "Pisahkan data uji sejak awal",
+    "Pakai validasi silang",
+    "Pilih ukuran kinerja dan jelaskan alasannya",
+    "Tulis rekomendasi untuk pembaca awam"
+   ],
+   "luaran": "Notebook Python dan memo satu halaman (PDF).",
+   "jadwal": "Dibagikan minggu ke-10, dikumpulkan akhir minggu ke-12",
+   "rujukan": [
+    1,
+    2
+   ],
+   "rubrik": "R2"
+  },
+  {
+   "asesmen": "PRJ",
+   "judul": "Solusi data mining untuk satu masalah nyata",
+   "deskripsi": "Kelompok beranggota 3 sampai 4 orang menyelesaikan satu masalah nyata dari perumusan sampai rekomendasi.",
+   "metode": [
+    "Ajukan rancangan di minggu ke-11",
+    "Konsultasi di minggu ke-12 sampai ke-14",
+    "Presentasi dan tanya jawab di minggu ke-15"
+   ],
+   "luaran": "Laporan 8 sampai 12 halaman, kode, dan presentasi 10 menit.",
+   "jadwal": "Minggu ke-11 sampai ke-15",
+   "rujukan": [
+    1,
+    3,
+    5
+   ],
+   "rubrik": "R3",
+   "lain": "Setiap anggota menuliskan bagian yang dikerjakannya."
+  }
+ ],
+ "rubrik": [
+  {
+   "kode": "R1",
+   "nama": "Tugas 1",
+   "asesmen": [
+    "T1"
+   ],
+   "skala": [
+    {
+     "nama": "Sangat baik",
+     "rentang": "85-100"
+    },
+    {
+     "nama": "Baik",
+     "rentang": "70-84"
+    },
+    {
+     "nama": "Cukup",
+     "rentang": "55-69"
+    },
+    {
+     "nama": "Kurang",
+     "rentang": "0-54"
+    }
+   ],
+   "kriteria": [
+    {
+     "nama": "Rumusan masalah",
+     "bobot": 33,
+     "sub": "Sub-1.1",
+     "deskriptor": [
+      "Masalah, tugas data mining, dan ukuran keberhasilan jelas dan saling cocok",
+      "Ketiganya ada, satu kurang tajam",
+      "Ukuran keberhasilan tidak terukur",
+      "Masalah tidak bisa dijawab dengan data yang dipilih"
+     ]
+    },
+    {
+     "nama": "Pembersihan data",
+     "bobot": 40,
+     "sub": "Sub-1.2",
+     "deskriptor": [
+      "Semua masalah data ditemukan dan ditangani dengan alasan yang tepat",
+      "Sebagian besar ditangani, alasannya cukup",
+      "Ditangani tanpa alasan",
+      "Data hilang atau duplikat dibiarkan"
+     ]
+    },
+    {
+     "nama": "Transformasi dan fitur",
+     "bobot": 27,
+     "sub": "Sub-1.2",
+     "deskriptor": [
+      "Pilihan tepat dan pengaruhnya ditunjukkan",
+      "Pilihan tepat tanpa bukti pengaruh",
+      "Ada pilihan yang tidak sesuai jenis data",
+      "Tidak dilakukan atau keliru"
+     ]
+    }
+   ]
+  },
+  {
+   "kode": "R2",
+   "nama": "Tugas 2",
+   "asesmen": [
+    "T2"
+   ],
+   "skala": [
+    {
+     "nama": "Sangat baik",
+     "rentang": "85-100"
+    },
+    {
+     "nama": "Baik",
+     "rentang": "70-84"
+    },
+    {
+     "nama": "Cukup",
+     "rentang": "55-69"
+    },
+    {
+     "nama": "Kurang",
+     "rentang": "0-54"
+    }
+   ],
+   "kriteria": [
+    {
+     "nama": "Rancangan percobaan",
+     "bobot": 40,
+     "sub": "Sub-2.2",
+     "deskriptor": [
+      "Tanpa kebocoran data, validasi silang benar",
+      "Benar, tetapi satu langkah tidak dijelaskan",
+      "Ada kebocoran kecil",
+      "Data uji dipakai saat melatih"
+     ]
+    },
+    {
+     "nama": "Ukuran kinerja",
+     "bobot": 35,
+     "sub": "Sub-2.2",
+     "deskriptor": [
+      "Sesuai data tidak seimbang dan dibahas akibatnya",
+      "Sesuai, pembahasan terbatas",
+      "Hanya akurasi dengan sedikit catatan",
+      "Hanya akurasi"
+     ]
+    },
+    {
+     "nama": "Rekomendasi",
+     "bobot": 25,
+     "sub": "Sub-2.2",
+     "deskriptor": [
+      "Jelas bagi pembaca awam dan didukung angka",
+      "Didukung angka, kurang jelas",
+      "Tidak sepenuhnya didukung angka",
+      "Tidak ada rekomendasi"
+     ]
+    }
+   ]
+  },
+  {
+   "kode": "R3",
+   "nama": "Proyek kelompok",
+   "asesmen": [
+    "PRJ"
+   ],
+   "skala": [
+    {
+     "nama": "Sangat baik",
+     "rentang": "85-100"
+    },
+    {
+     "nama": "Baik",
+     "rentang": "70-84"
+    },
+    {
+     "nama": "Cukup",
+     "rentang": "55-69"
+    },
+    {
+     "nama": "Kurang",
+     "rentang": "0-54"
+    }
+   ],
+   "kriteria": [
+    {
+     "nama": "Rancangan dan solusi",
+     "bobot": 40,
+     "sub": "Sub-3.1",
+     "deskriptor": [
+      "Menjawab masalah dan pilihan metodenya beralasan",
+      "Menjawab masalah, alasan terbatas",
+      "Menjawab sebagian masalah",
+      "Tidak menjawab masalah"
+     ]
+    },
+    {
+     "nama": "Dapat diulang",
+     "bobot": 20,
+     "sub": "Sub-3.1",
+     "deskriptor": [
+      "Kode berjalan dan hasilnya sama",
+      "Berjalan setelah perbaikan kecil",
+      "Sebagian berjalan",
+      "Tidak berjalan"
+     ]
+    },
+    {
+     "nama": "Laporan dan presentasi",
+     "bobot": 25,
+     "sub": "Sub-3.2",
+     "deskriptor": [
+      "Runtut, ringkas, dan mudah diikuti",
+      "Runtut, beberapa bagian bertele-tele",
+      "Sulit diikuti di beberapa bagian",
+      "Tidak runtut"
+     ]
+    },
+    {
+     "nama": "Tanya jawab dan etika",
+     "bobot": 15,
+     "sub": "Sub-3.2",
+     "deskriptor": [
+      "Menjawab tepat dan membahas privasi serta bias",
+      "Menjawab tepat, etika disinggung",
+      "Sebagian jawaban keliru",
+      "Tidak bisa menjelaskan pekerjaannya"
+     ]
+    }
+   ]
+  }
+ ],
+ "kisi": [
+  {
+   "asesmen": "UTS",
+   "durasi": "100 menit",
+   "sifat": "Tutup buku",
+   "butir": [
+    {
+     "no": 1,
+     "sub": "Sub-1.1",
+     "indikator": "Diberikan kasus, mahasiswa merumuskan tugas data mining dan ukuran keberhasilannya",
+     "level": "C3",
+     "bentuk": "Uraian",
+     "skor": 20,
+     "soal": "Sebuah koperasi ingin mengurangi tunggakan anggota. Rumuskan tugas data mining yang sesuai, data yang diperlukan, dan ukuran keberhasilannya.",
+     "kunci": "Tugas klasifikasi risiko tunggakan (8). Data yang tersedia sebelum pinjaman diberikan (6). Ukuran yang terkait keputusan, misalnya recall pada penunggak (6)."
+    },
+    {
+     "no": 2,
+     "sub": "Sub-1.2",
+     "indikator": "Diberikan tabel berisi data hilang dan pencilan, mahasiswa memilih penanganan beserta alasannya",
+     "level": "C3",
+     "bentuk": "Uraian",
+     "skor": 40,
+     "soal": "Kolom penghasilan pada data 1.000 anggota kosong di 12% baris dan memuat tiga nilai seratus kali lipat dari nilai lainnya. Tentukan penanganannya dan jelaskan akibat setiap pilihan.",
+     "kunci": "Memeriksa pola data hilang (10). Memilih imputasi atau penghapusan dengan alasan (12). Memeriksa apakah pencilan salah ketik sebelum mengubahnya (10). Menjelaskan akibatnya pada model (8)."
+    },
+    {
+     "no": 3,
+     "sub": "Sub-2.1",
+     "indikator": "Diberikan transaksi, mahasiswa menghitung dan menafsirkan support, confidence, dan lift",
+     "level": "C4",
+     "bentuk": "Hitungan",
+     "skor": 40,
+     "soal": "Dari 200 transaksi, 80 memuat kopi, 50 memuat roti, dan 30 memuat keduanya. Hitung support, confidence, dan lift aturan roti → kopi, lalu nilai apakah aturan itu berguna.",
+     "kunci": "Support 30/200 = 0,15 (10). Confidence 30/50 = 0,60 (10). Lift 0,60/(80/200) = 1,5 (10). Lift di atas 1 berarti roti dan kopi lebih sering muncul bersama daripada bila keduanya saling bebas; kegunaannya bergantung pada jumlah transaksi dan tindakan yang mungkin (10)."
+    }
+   ]
+  },
+  {
+   "asesmen": "UAS",
+   "durasi": "100 menit",
+   "sifat": "Tutup buku",
+   "butir": [
+    {
+     "no": 1,
+     "sub": "Sub-2.2",
+     "indikator": "Diberikan matriks kebingungan, mahasiswa menghitung ukuran kinerja dan menilai kelayakan model",
+     "level": "C5",
+     "bentuk": "Hitungan dan uraian",
+     "skor": 53,
+     "soal": "Pada 1.000 data uji terdapat 50 kasus positif. Model menemukan 30 di antaranya dan salah menandai 45 kasus negatif sebagai positif. Hitung akurasi, precision, dan recall. Jelaskan mengapa akurasi bisa menyesatkan di sini.",
+     "kunci": "TP 30, FN 20, FP 45, TN 905 (13). Akurasi 935/1000 = 0,935 (10). Precision 30/75 = 0,40 (10). Recall 30/50 = 0,60 (10). Model yang selalu menjawab negatif sudah berakurasi 0,95 (10)."
+    },
+    {
+     "no": 2,
+     "sub": "Sub-2.3",
+     "indikator": "Diberikan nilai silhouette, mahasiswa menentukan jumlah klaster dan menafsirkannya",
+     "level": "C5",
+     "bentuk": "Uraian",
+     "skor": 47,
+     "soal": "Nilai silhouette untuk k = 2, 3, 4, dan 5 adalah 0,41; 0,52; 0,50; dan 0,33. Tentukan jumlah klaster yang akan Anda pakai dan jelaskan pertimbangan lain selain angka tersebut.",
+     "kunci": "Memilih k = 3 karena tertinggi, atau k = 4 dengan alasan yang kuat (17). Mempertimbangkan ukuran klaster, kegunaan bagi pemakai, dan kestabilan (20). Menyebut batas ukuran silhouette (10)."
+    }
+   ]
+  }
+ ],
+ "nilai": {
+  "huruf": [
+   [
+    "A",
+    85
+   ],
+   [
+    "B",
+    70
+   ],
+   [
+    "C",
+    60
+   ],
+   [
+    "D",
+    50
+   ],
+   [
+    "E",
+    0
+   ]
+  ],
+  "ambang": 70,
+  "target_persen": 75,
+  "sumber": ""
+ },
+ "aturan": [
+  "Kehadiran mengikuti pedoman akademik kampus.",
+  "Tugas yang terlambat dinilai sesuai kesepakatan kelas pada pertemuan pertama.",
+  "Pemakaian AI mengikuti ketentuan pada setiap rencana tugas dan harus dituliskan.",
+  "Keberatan atas nilai disampaikan paling lambat satu minggu setelah nilai diumumkan."
+ ]
+}

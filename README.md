@@ -1,0 +1,40 @@
+# Perangkat OBE
+
+![Perangkat OBE](gambar/sampul.png)
+
+Plugin Claude untuk dosen Indonesia. Anda memberi nama mata kuliah, sks, dan CPL prodi. Claude menyusun perangkat kuliahnya, memeriksa keselarasannya, lalu di akhir semester mengubah nilai menjadi ketercapaian CPL.
+
+| Waktu | Dokumen |
+| --- | --- |
+| Sebelum semester | RPS beserta peta CPL, CPMK, dan Sub-CPMK; kontrak kuliah; rencana tugas; rubrik; kisi-kisi, soal, dan pedoman penskoran (Word) |
+| Selama semester | Jurnal perkuliahan (Word), buku nilai berumus (Excel) |
+| Akhir semester | Portofolio mata kuliah dan rencana perbaikan (Word) |
+| Tingkat prodi | Rekap ketercapaian CPL dari banyak mata kuliah (Excel) |
+
+**Pasang di Claude:** aktifkan "Create and edit files" di Settings > Capabilities, buka Customize > Plugins > Add > Upload plugin, lalu pilih berkas ZIP plugin ini. ZIP dari tombol Code > Download ZIP di GitHub bisa langsung dipakai.
+
+**Mulai:** unggah RPS lama atau daftar CPL, lalu tulis salah satu:
+
+- "Buatkan perangkat OBE lengkap untuk mata kuliah Basis Data, 3 sks, semester 3."
+- "Periksa RPS ini, apakah CPL sampai asesmennya sudah selaras?"
+- "Ini nilai kelas saya. Hitung ketercapaian CPL dan buatkan portofolionya."
+
+**Yang diperiksa otomatis:** CPL tanpa CPMK, Sub-CPMK yang tidak pernah dinilai, bobot yang tidak berjumlah 100%, materi yang diujikan sebelum diajarkan, minggu yang kosong atau ganda, rubrik dan soal yang tidak sesuai bobotnya, kata kerja yang sulit diukur, serta beban 45 jam per sks.
+
+**Format RPS:** tidak ada formulir RPS yang wajib secara nasional. Bawaannya memakai tabel delapan kolom yang lazim di kampus Indonesia. Tersedia juga format sebelas kolom (sinkronus dan asinkronus), dan susunan kolom bisa mengikuti templat kampus Anda.
+
+**Batas:** hasilnya rancangan yang harus ditinjau dosen dan disahkan prodi. CPL berasal dari dokumen kurikulum prodi. Batas nilai huruf, ambang, dan target bawaan hanyalah contoh. Plugin ini tidak menjamin hasil akreditasi.
+
+**Privasi:** berkas diproses di akun Claude Anda sendiri dan skrip tidak mengirim data ke layanan lain. Nama dan NIM hanya tersimpan di buku nilai.
+
+**Mencoba skripnya di komputer** dengan Python 3.9 atau lebih baru (`pip install python-docx openpyxl`):
+
+    cd skills/perangkat-obe
+    python3 scripts/periksa.py contoh/mk-contoh.json
+    python3 scripts/dokumen.py contoh/mk-contoh.json --keluar perangkat
+    python3 scripts/buku_nilai.py contoh/mk-contoh.json --nilai contoh/nilai-contoh.csv --keluar perangkat/07-Buku-Nilai.xlsx
+    python3 scripts/portofolio.py contoh/mk-contoh.json perangkat/07-Buku-Nilai.xlsx --keluar perangkat/08-Portofolio.docx --hasil perangkat/hasil.json
+
+CPL, nama, dan nilai di folder contoh adalah buatan.
+
+Dibuat oleh Benny Sukma Negara. Proyek mandiri, bukan produk resmi Anthropic.

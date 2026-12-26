@@ -1,0 +1,7 @@
+{
+  "name": "perangkat-obe",
+  "displayName": "Perangkat OBE",
+  "version": "1.0.0",
+  "description": "Menyusun RPS, kontrak kuliah, rencana tugas, rubrik, kisi-kisi, buku nilai, portofolio, dan rekap ketercapaian CPL berbasis OBE",
+  "author": {"name": "Benny Sukma Negara"}
+}
