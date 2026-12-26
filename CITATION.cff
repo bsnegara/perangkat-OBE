@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Bila memakai perangkat lunak ini, mohon sitasi seperti di bawah."
+type: software
+title: "Perangkat OBE: plugin Claude untuk menyusun perangkat kuliah berbasis Outcome-Based Education"
+authors:
+  - name: "Benny Sukma Negara"
+date-released: 2026-12-26
+doi: 10.5281/zenodo.25654143
+license: MIT
+repository-code: "https://github.com/bsnegara/perangkat-OBE"

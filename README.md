@@ -1,5 +1,7 @@
 # Perangkat OBE
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25654143.svg)](https://doi.org/10.5281/zenodo.25654143)
+
 ![Perangkat OBE](gambar/sampul.png)
 
 Plugin Claude untuk dosen Indonesia. Anda memberi nama mata kuliah, sks, dan CPL prodi. Claude menyusun perangkat kuliahnya, memeriksa keselarasannya, lalu di akhir semester mengubah nilai menjadi ketercapaian CPL.
@@ -36,5 +38,7 @@ Plugin Claude untuk dosen Indonesia. Anda memberi nama mata kuliah, sks, dan CPL
     python3 scripts/portofolio.py contoh/mk-contoh.json perangkat/07-Buku-Nilai.xlsx --keluar perangkat/08-Portofolio.docx --hasil perangkat/hasil.json
 
 CPL, nama, dan nilai di folder contoh adalah buatan.
+
+**Sitasi:** Benny Sukma Negara. (2026). *Perangkat OBE* [Perangkat lunak]. Zenodo. https://doi.org/10.5281/zenodo.25654143
 
 **Lisensi:** [MIT](LICENSE), hak cipta 2026 Benny Sukma Negara. Proyek mandiri, bukan produk resmi Anthropic.
