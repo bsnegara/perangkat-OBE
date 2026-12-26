@@ -37,4 +37,4 @@ Plugin Claude untuk dosen Indonesia. Anda memberi nama mata kuliah, sks, dan CPL
 
 CPL, nama, dan nilai di folder contoh adalah buatan.
 
-Dibuat oleh Benny Sukma Negara. Proyek mandiri, bukan produk resmi Anthropic.
+**Lisensi:** [MIT](LICENSE), hak cipta 2026 Benny Sukma Negara. Proyek mandiri, bukan produk resmi Anthropic.
