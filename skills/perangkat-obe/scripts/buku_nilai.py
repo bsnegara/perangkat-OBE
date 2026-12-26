@@ -132,7 +132,7 @@ def buat(d, mahasiswa, keluar, baris_kosong=40):
     # Capaian
     ukuran = [("Sub-CPMK", s, [s]) for s in sub]
     ukuran += [("CPMK", c, [s for s in sub if sub[s]["cpmk"] == c]) for c in cpmk]
-    ukuran += [("CPL", c["kode"], [s for s in sub if c["kode"] in obe.daftar(cpmk[sub[s]["cpmk"]]["cpl"])]) for c in d["cpl"]]
+    ukuran += [("CPL", c["kode"], [s for s in sub if obe.bagian_cpl(d, c["kode"], s)]) for c in d["cpl"]]
     wc = wb.create_sheet("Capaian")
     wc["A1"], wc["A1"].font = "Ketercapaian tiap mahasiswa (rata-rata berbobot, 0-100)", Font(bold=True, size=13)
     for k, t in ((1, "NIM"), (2, "Nama")):
@@ -143,13 +143,15 @@ def buat(d, mahasiswa, keluar, baris_kosong=40):
         tulis(wc, 6, k, kode, kepala=True)
         wc.column_dimensions[L(k)].width = 11
         sel = [L(j) for j, (_, s, _) in enumerate(kol, 4) if s in anak]
+        # Untuk CPL, bobot dikalikan porsi Sub-CPMK yang dibagikan ke CPL itu
+        porsi = {L(j): f"*{round(obe.bagian_cpl(d, kode, s), 6)}" if jenis == "CPL" else "" for j, (_, s, _) in enumerate(kol, 4) if s in anak}
         for r in range(AWAL, akhir + 1):
             if not sel:
                 tulis(wc, r, k, None)
                 continue
             hitung = ",".join(f"Nilai!{x}{r}" for x in sel)
-            atas = "+".join(f"Nilai!{x}{r}*Nilai!{x}$6" for x in sel)
-            bawah = "+".join(f"Nilai!{x}$6" for x in sel)
+            atas = "+".join(f"Nilai!{x}{r}*Nilai!{x}$6{porsi[x]}" for x in sel)
+            bawah = "+".join(f"Nilai!{x}$6{porsi[x]}" for x in sel)
             tulis(wc, r, k, f'=IF(COUNT({hitung})={len(sel)},({atas})/({bawah}),"")', fmt="0.0")
     for r in range(AWAL, akhir + 1):
         tulis(wc, r, 1, f'=IF(Nilai!B{r}="","",Nilai!B{r})')

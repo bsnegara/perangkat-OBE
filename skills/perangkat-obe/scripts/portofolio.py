@@ -51,15 +51,15 @@ def hitung(d, kol, orang, ambang, target, huruf):
     sub, cpmk = obe.per_kode(d["sub"]), obe.per_kode(d["cpmk"])
     anak = {("Sub-CPMK", s): {s} for s in sub}
     anak.update({("CPMK", c): {s for s in sub if sub[s]["cpmk"] == c} for c in cpmk})
-    anak.update({("CPL", c["kode"]): {s for s in sub if c["kode"] in obe.daftar(cpmk[sub[s]["cpmk"]]["cpl"])} for c in d["cpl"]})
+    anak.update({("CPL", c["kode"]): {s for s in sub if obe.bagian_cpl(d, c["kode"], s)} for c in d["cpl"]})
 
-    def rata(v, pilih):
-        ada = [(x, b) for x, (_, s, b) in zip(v, kol) if s in pilih]
+    def rata(v, pilih, cpl=None):
+        ada = [(x, b * (obe.bagian_cpl(d, cpl, s) if cpl else 1)) for x, (_, s, b) in zip(v, kol) if s in pilih]
         return None if not ada or any(x is None for x, _ in ada) else sum(x * b for x, b in ada) / sum(b for _, b in ada)
 
     hasil = []
     for (jenis, kode), pilih in anak.items():
-        x = [y for v in orang if (y := rata(v, pilih)) is not None]
+        x = [y for v in orang if (y := rata(v, pilih, kode if jenis == "CPL" else None)) is not None]
         capai = sum(y >= ambang - 1e-9 for y in x)
         hasil.append({"jenis": jenis, "kode": kode, "dinilai": len(x), "rata": sum(x) / len(x) if x else None, "capai": capai,
                       "persen": capai / len(x) * 100 if x else None, "tercapai": capai / len(x) * 100 >= target if x else None})

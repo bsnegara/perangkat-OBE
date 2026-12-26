@@ -31,7 +31,7 @@ Target berasal dari prodi; tanpa `--target`, status tidak dinilai. Rekap memakai
 ## Cara hitung yang perlu dijelaskan
 
 - Capaian = rata-rata nilai berbobot dari semua asesmen yang mengukur Sub-CPMK, CPMK, atau CPL tersebut.
-- CPMK yang mendukung dua CPL dihitung penuh di keduanya, jadi jumlah bobot CPL bisa lebih dari 100%.
+- Bobot Sub-CPMK yang mendukung dua CPL dibagi ke keduanya, jadi jumlah bobot CPL 100%. Bawaannya dibagi rata; pembagian lain diisi di `cpl_bobot` (lihat `skema.md` di skill perangkat-obe).
 - Tercapai bila persentase mahasiswa di atas ambang memenuhi target. Rata-rata tinggi saja belum cukup.
 - Mahasiswa yang nilainya kosong tidak ikut dihitung di capaian terkait, dan jumlahnya dilaporkan.
 

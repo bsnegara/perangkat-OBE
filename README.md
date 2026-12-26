@@ -21,7 +21,7 @@ Plugin Claude untuk dosen Indonesia. Anda memberi nama mata kuliah, sks, dan CPL
 
 **Yang diperiksa otomatis:** CPL tanpa CPMK, Sub-CPMK yang tidak pernah dinilai, bobot yang tidak berjumlah 100%, materi yang diujikan sebelum diajarkan, minggu yang kosong atau ganda, rubrik dan soal yang tidak sesuai bobotnya, kata kerja yang sulit diukur, serta beban 45 jam per sks.
 
-**Format RPS:** tidak ada formulir RPS yang wajib secara nasional. Bawaannya memakai tabel delapan kolom yang lazim di kampus Indonesia. Tersedia juga format sebelas kolom (sinkronus dan asinkronus), dan susunan kolom bisa mengikuti templat kampus Anda.
+**Format RPS:** tidak ada formulir RPS yang wajib secara nasional. Bawaannya mengikuti "Contoh RPS Model-1" di [Panduan Penyusunan Kurikulum Pendidikan Tinggi Edisi 5 (2024)](https://luk.staff.ugm.ac.id/atur/PanduanPenyusunanKurikulumPendidikanTinggiEdisi5-2024.pdf), Lampiran A. Susunan kolom bisa mengikuti templat kampus Anda.
 
 **Batas:** hasilnya rancangan yang harus ditinjau dosen dan disahkan prodi. CPL berasal dari dokumen kurikulum prodi. Batas nilai huruf, ambang, dan target bawaan hanyalah contoh. Plugin ini tidak menjamin hasil akreditasi.
 

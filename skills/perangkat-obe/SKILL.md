@@ -37,7 +37,7 @@ Baca `${CLAUDE_SKILL_DIR}/references/skema.md` dan lihat `contoh/mk-contoh.json`
 
 Hitung sendiri kunci jawaban soal hitungan, dengan kode bila perlu.
 
-**Templat kampus.** Bila pengguna mengunggah templat, ikuti nama dan urutan kolomnya lewat `"format": {"kolom": [...]}`. Bila templat Word harus dipakai persis, isi salinannya dengan python-docx memakai data dari `mk.json`. Kampus yang memakai kolom Sinkronus dan Asinkronus bisa memakai `"format": "sinkron"`. Untuk PTKI, integrasi keislaman ditulis sebagai kolom atau materi tambahan bila kampus memintanya; ayat dan hadis harus dari sumber yang dicek.
+**Templat kampus.** Bila pengguna mengunggah templat, ikuti nama dan urutan kolomnya lewat `"format": {"kolom": [...]}`. Bila templat Word harus dipakai persis, isi salinannya dengan python-docx memakai data dari `mk.json`. Untuk PTKI, integrasi keislaman ditulis sebagai kolom atau materi tambahan bila kampus memintanya; ayat dan hadis harus dari sumber yang dicek.
 
 ## 3. Periksa
 

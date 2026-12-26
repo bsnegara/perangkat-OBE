@@ -24,11 +24,19 @@ Level KKNI (Perpres 8/2012): D3 level 5, D4 dan S1 level 6, profesi level 7, S2 
 
 Tidak ada formulir RPS yang wajib secara nasional. Panduan Penyusunan Kurikulum Pendidikan Tinggi Edisi 5 (2024) membolehkan kampus menamai dan merancang dokumennya sendiri selama isi minimumnya ada: https://luk.staff.ugm.ac.id/atur/PanduanPenyusunanKurikulumPendidikanTinggiEdisi5-2024.pdf
 
-Yang lazim dipakai adalah tabel mingguan delapan kolom. Susunan itu terlihat di dokumen STKIP PGRI Bandar Lampung, ITS, dan UIN Sayyid Ali Rahmatullah Tulungagung, dan menjadi format `dikti` di plugin ini:
+Format `dikti` di plugin ini mengikuti "Contoh RPS Model-1" di Lampiran A panduan itu:
 
-minggu, Sub-CPMK, indikator, kriteria dan teknik, tatap muka, daring, materi dan pustaka, bobot.
+| Halaman cetak | Bagian |
+| --- | --- |
+| 117 | Kepala dokumen, otorisasi, CPL-PRODI, CPMK, Sub-CPMK |
+| 118 | Korelasi CPL terhadap Sub-CPMK (persen, bobot, jumlah minggu), deskripsi, bahan kajian, pustaka, pengampu, syarat |
+| 119-122 | Tabel mingguan delapan kolom |
+| 123 | Catatan istilah |
+| 126-127 | Rencana Tugas Mahasiswa |
 
-Format `sinkron` berisi sebelas kolom dan memisahkan kegiatan sinkronus dari asinkronus.
+Model-1 adalah contoh resmi, bukan formulir wajib. Halaman 57 menyatakan bentuk RPS boleh beragam sesuai ketetapan prodi atau perguruan tinggi, dan Lampiran B memuat model kampus lain.
+
+Bedanya dengan Model-1: plugin ini menambahkan Rencana Asesmen beserta sebaran bobotnya, memakai istilah Sub-CPMK secara konsisten, dan memakai rujukan 45 jam per sks dari Permendiktisaintek 39/2025.
 
 Urutan yang dipakai: templat resmi kampus pengguna, lalu `dikti` bila tidak ada.
 

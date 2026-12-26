@@ -75,13 +75,29 @@ def bobot_cpmk(d):
     return c
 
 
+def bagi_cpl(d):
+    """Pembagian bobot tiap Sub-CPMK ke CPL, seperti tabel korelasi di panduan Dikti.
+
+    Memakai sub["cpl_bobot"] bila diisi; bila tidak, bobot dibagi rata ke CPL yang didukung CPMK-nya.
+    """
+    cpmk, bs, hasil = per_kode(d["cpmk"]), bobot_sub(d), {}
+    for s in d["sub"]:
+        tujuan = daftar(cpmk.get(s.get("cpmk"), {}).get("cpl"))
+        hasil[s["kode"]] = s.get("cpl_bobot") or {x: bs[s["kode"]] / len(tujuan) for x in tujuan}
+    return hasil
+
+
 def bobot_cpl(d):
-    """Bobot penuh CPMK dihitung di setiap CPL yang didukungnya, jadi totalnya bisa melebihi 100."""
-    c, cpmk = Counter(), per_kode(d["cpmk"])
-    for kode, b in bobot_cpmk(d).items():
-        for x in daftar(cpmk.get(kode, {}).get("cpl")):
-            c[x] += b
+    c = Counter()
+    for x in bagi_cpl(d).values():
+        c.update(x)
     return c
+
+
+def bagian_cpl(d, cpl, sub):
+    """Porsi (0-1) bobot Sub-CPMK yang dihitung untuk satu CPL."""
+    b = bobot_sub(d)[sub]
+    return bagi_cpl(d)[sub].get(cpl, 0) / b if b else 0
 
 
 def kolom_nilai(d):
@@ -151,6 +167,12 @@ def periksa(d):
     for s in d["sub"]:
         if s.get("cpmk") not in cpmk:
             salah(s["kode"], f"merujuk CPMK {s.get('cpmk')} yang tidak ada")
+        if s.get("cpl_bobot"):
+            if abs(sum(s["cpl_bobot"].values()) - bobot_sub(d)[s["kode"]]) > 0.01:
+                salah(s["kode"], f"cpl_bobot berjumlah {angka(sum(s['cpl_bobot'].values()))}%, bobot Sub-CPMK {angka(bobot_sub(d)[s['kode']])}%")
+            for x in s["cpl_bobot"]:
+                if x not in daftar(cpmk.get(s.get("cpmk"), {}).get("cpl")):
+                    salah(s["kode"], f"cpl_bobot menyebut {x}, padahal {s.get('cpmk')} tidak mendukungnya")
         if not s.get("indikator"):
             awas(s["kode"], "belum punya indikator")
     for c in cpmk:

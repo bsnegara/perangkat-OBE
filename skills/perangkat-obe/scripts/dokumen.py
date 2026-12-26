@@ -11,21 +11,26 @@ import obe
 import word
 from obe import angka, daftar
 
-# Susunan kolom tabel mingguan: (grup, judul, isi, lebar). Format bisa diganti lewat "format": {"kolom": [...]}.
+# Tabel mingguan RPS Model-1, Panduan Penyusunan Kurikulum Pendidikan Tinggi Edisi 5 (2024) hal. 119.
+# Isi tiap kolom: (grup, judul, isi, lebar). Templat kampus diatur lewat "format": {"kolom": [...]}.
 FORMAT = {
     "dikti": [
-        ("", "Mg ke-", "minggu", 1.1), ("", "Kemampuan akhir tiap tahapan belajar (Sub-CPMK)", "sub", 4),
-        ("Penilaian", "Indikator", "indikator", 4), ("Penilaian", "Kriteria dan Teknik", "kriteria", 3.2),
-        ("Bentuk Pembelajaran, Metode Pembelajaran, Penugasan Mahasiswa [Estimasi Waktu]", "Tatap muka (luring)", "luring_tugas", 5.2),
-        ("Bentuk Pembelajaran, Metode Pembelajaran, Penugasan Mahasiswa [Estimasi Waktu]", "Daring", "daring", 2.8),
-        ("", "Materi Pembelajaran [Pustaka]", "materi_pustaka", 4), ("", "Bobot Penilaian (%)", "bobot", 1.6)],
-    "sinkron": [
-        ("", "Mg ke-", "minggu", 1.1), ("", "CPMK dan/atau Sub-CPMK", "cpmk_sub", 3.5),
-        ("", "Indikator Penilaian", "indikator", 3.6), ("", "Kriteria dan Bentuk Penilaian", "kriteria_bobot", 2.7),
-        ("Sinkronus", "Tatap Muka Luring", "luring", 3), ("Sinkronus", "Tatap Muka Daring", "daring", 2.2),
-        ("Asinkronus", "Mandiri", "mandiri", 2.7), ("Asinkronus", "Kolaboratif", "kolaboratif", 2.9),
-        ("", "Media", "media", 2), ("", "Materi Pembelajaran / Bahan Kajian", "materi", 3.2), ("", "Referensi", "pustaka", 2)],
+        ("", "Mg Ke-", "minggu", 1.2), ("", "Kemampuan akhir tiap tahapan belajar (Sub-CPMK)", "sub", 4),
+        ("Penilaian", "Indikator", "indikator", 3.8), ("Penilaian", "Teknik & Kriteria", "kriteria", 3.4),
+        ("Bentuk Pembelajaran; Metode Pembelajaran; Penugasan Mahasiswa; [Estimasi Waktu]", "Luring", "luring_tugas", 5),
+        ("Bentuk Pembelajaran; Metode Pembelajaran; Penugasan Mahasiswa; [Estimasi Waktu]", "Daring", "daring", 2.8),
+        ("", "Materi Pembelajaran [Pustaka]", "materi_pustaka", 4), ("", "Bobot Penilaian (%)", "bobot", 1.7)],
 }
+CATATAN = [
+    "CPL-PRODI adalah kemampuan yang dimiliki setiap lulusan prodi: sikap, pengetahuan, dan keterampilan sesuai jenjangnya.",
+    "CPL yang dibebankan pada mata kuliah adalah sebagian CPL-PRODI yang dipakai untuk membentuk mata kuliah ini.",
+    "CPMK adalah jabaran khusus dari CPL yang dibebankan pada mata kuliah, sesuai bahan kajiannya.",
+    "Sub-CPMK adalah kemampuan akhir yang terukur pada tiap tahapan belajar, sebagai jabaran CPMK.",
+    "Indikator adalah pernyataan spesifik dan terukur tentang kinerja hasil belajar mahasiswa yang disertai bukti.",
+    "Kriteria penilaian adalah tolok ukur ketercapaian berdasarkan indikator, agar penilaian konsisten dan tidak bias.",
+    "Teknik penilaian: tes dan non-tes.",
+    "Bobot penilaian adalah persentase penilaian tiap Sub-CPMK; jumlahnya 100%. Bobot dicantumkan pada minggu pertama Sub-CPMK itu diajarkan.",
+]
 PILIHAN = ("rps", "kontrak", "tugas", "rubrik", "kisi", "jurnal")
 
 
@@ -53,20 +58,27 @@ def waktu(d, n, jenis):
     return " + ".join(bagian)
 
 
+def teks_sub(s):
+    return s["teks"] + (f" [{s['level']}]" if s.get("level") else "")
+
+
+def mulai_sub(d, kode):
+    return min(obe.minggu_list(m["minggu"])[0] for m in d["mingguan"] if not m.get("evaluasi") and kode in daftar(m.get("sub")))
+
+
+def jumlah_minggu(d, kode):
+    return sum(len(obe.minggu_list(m["minggu"])) for m in d["mingguan"] if not m.get("evaluasi") and kode in daftar(m.get("sub")))
+
+
 def sel_mingguan(d, m, jenis):
     sub, cpmk = obe.per_kode(d["sub"]), obe.per_kode(d["cpmk"])
     minggu = obe.minggu_list(m["minggu"])
     n, kode = len(minggu), daftar(m.get("sub"))
     jatuh = [a for a in d["asesmen"] if a.get("minggu") and int(a["minggu"]) in minggu]
-    if m.get("evaluasi"):
-        if jenis == "sub":
-            return [f"**{m['evaluasi']}**"] + [", ".join(kode)]
-        if jenis == "cpmk_sub":
-            return [f"**{m['evaluasi']}**"] + [", ".join(kode)]
     if jenis == "minggu":
         return obe.teks_minggu(m["minggu"])
     if jenis == "sub":
-        return [f"**{k}:** {sub[k]['teks']}" for k in kode]
+        return [f"**{k}:** {teks_sub(sub[k])}" for k in kode]
     if jenis == "cpmk_sub":
         hasil = []
         for k in kode:
@@ -74,32 +86,31 @@ def sel_mingguan(d, m, jenis):
             hasil += [f"**{c['kode']}** ({', '.join(daftar(c['cpl']))})", f"**{k}:** {sub[k]['teks']}"]
         return hasil
     if jenis == "indikator":
-        return daftar(m.get("indikator")) or ([] if m.get("evaluasi") else [i for k in kode for i in daftar(sub[k].get("indikator"))])
-    if jenis in ("kriteria", "kriteria_bobot"):
-        h = [f"**Kriteria:** {m['kriteria']}"] if m.get("kriteria") else []
-        for a in jatuh:
-            b = f" ({angka(obe.bobot_asesmen(a))}%)" if jenis == "kriteria_bobot" else ""
-            h.append(f"**{a['kode']}:** {a['nama']}, {a.get('teknik', a.get('bentuk', ''))}{b}")
-        return h
+        return daftar(m.get("indikator")) or [i for k in kode for i in daftar(sub[k].get("indikator"))]
+    if jenis == "kriteria":
+        h = [f"**{a['kode']}** (minggu {a['minggu']}): {a.get('teknik') or a.get('bentuk', '')}" for a in d["asesmen"] if any(a["bobot"].get(k) for k in kode)]
+        return (["**Teknik:**"] + h if h else []) + ([f"**Kriteria:** {m['kriteria']}"] if m.get("kriteria") else [])
+    if jenis == "kriteria_bobot":
+        return [f"**{a['kode']}:** {a['nama']}, {a.get('teknik') or a.get('bentuk', '')} ({angka(obe.bobot_asesmen(a))}%)" for a in jatuh]
     if jenis in ("luring", "luring_tugas"):
         h = [f"**Bentuk:** {m['bentuk']}"] if m.get("bentuk") else []
         if m.get("metode"):
             h.append(f"**Metode:** {m['metode']}")
         h += daftar(m.get("luring"))
-        if not m.get("evaluasi") and m.get("bentuk"):
-            h.append(f"[TM: {waktu(d, n, 'tatap_muka')}]")
+        if m.get("bentuk"):
+            h.append(f"[PB: {waktu(d, n, 'tatap_muka')}]")
         if jenis == "luring_tugas":
             if m.get("mandiri"):
-                h += [f"**Mandiri:** {'; '.join(daftar(m['mandiri']))}", f"[BM: {waktu(d, n, 'mandiri')}]" if obe.sks(d)[0] else ""]
+                h += [f"**Kegiatan mandiri:** {'; '.join(daftar(m['mandiri']))}", f"[KM: {waktu(d, n, 'mandiri')}]" if obe.sks(d)[0] else ""]
             if m.get("kolaboratif"):
-                h += [f"**Terstruktur:** {'; '.join(daftar(m['kolaboratif']))}", f"[PT: {waktu(d, n, 'terstruktur')}]" if obe.sks(d)[0] else ""]
+                h += [f"**Penugasan:** {'; '.join(daftar(m['kolaboratif']))}", f"[PT: {waktu(d, n, 'terstruktur')}]" if obe.sks(d)[0] else ""]
         return h
     if jenis in ("mandiri", "kolaboratif"):
         h = daftar(m.get(jenis))
         return h + [f"[{waktu(d, n, 'mandiri' if jenis == 'mandiri' else 'terstruktur')}]"] if h and obe.sks(d)[0] else h
     if jenis == "bobot":
-        b = sum(obe.bobot_asesmen(a) for a in jatuh)
-        return angka(b) if b else ""
+        baru = [k for k in kode if minggu[0] == mulai_sub(d, k)]
+        return [f"{angka(obe.bobot_sub(d)[k])}%" if len(kode) == 1 else f"{k}: {angka(obe.bobot_sub(d)[k])}%" for k in baru]
     if jenis == "pustaka":
         return ", ".join(f"[{p}]" for p in daftar(m.get("pustaka")))
     if jenis == "materi_pustaka":
@@ -113,6 +124,8 @@ def tabel_mingguan(doc, d):
     if isinstance(f, dict):
         kolom = [(k.get("grup", ""), k["judul"], k["isi"], k.get("lebar", 3)) for k in f["kolom"]]
     else:
+        if f not in FORMAT:
+            raise SystemExit(f"Format '{f}' tidak dikenal. Pakai \"dikti\" atau {{\"kolom\": [...]}} (lihat references/skema.md).")
         kolom = FORMAT[f]
     ada_grup = any(k[0] for k in kolom)
     awal = 3 if ada_grup else 2
@@ -135,9 +148,13 @@ def tabel_mingguan(doc, d):
         word.atur_baris(r, kepala=True)
     for baris, m in zip(t.rows[awal:], sorted(d["mingguan"], key=lambda x: obe.minggu_list(x["minggu"])[0])):
         word.atur_baris(baris)
+        if m.get("evaluasi"):
+            word.isi(baris.cells[0], obe.teks_minggu(m["minggu"]), tebal=True, tengah=True, ukuran=8, latar=word.ABU)
+            word.isi(baris.cells[1].merge(baris.cells[-1]), f"**{m['evaluasi']}** ({', '.join(daftar(m.get('sub')))}): validasi hasil penilaian, evaluasi, dan perbaikan proses pembelajaran berikutnya",
+                     ukuran=8, latar=word.ABU)
+            continue
         for sel, (_, _, jenis, _) in zip(baris.cells, kolom):
-            word.isi(sel, sel_mingguan(d, m, jenis), ukuran=8, tengah=jenis in ("minggu", "bobot", "pustaka"),
-                     latar="F4F6F7" if m.get("evaluasi") else None)
+            word.isi(sel, sel_mingguan(d, m, jenis), ukuran=8, tengah=jenis in ("minggu", "bobot", "pustaka"))
 
 
 def matriks(doc, kepala, baris_kode, kolom_kode, nilai, jumlah=False):
@@ -153,53 +170,95 @@ def matriks(doc, kepala, baris_kode, kolom_kode, nilai, jumlah=False):
     return word.tabel_data(doc, k, data, [2.4] + [1.5] * (len(k) - 1), ukuran=8.5, tengah=range(1, len(k)))
 
 
-def rps(d):
+def korelasi(sel, d):
+    """Tabel korelasi CPL terhadap Sub-CPMK beserta bobot dan jumlah minggunya."""
+    bagi, bs, cpl = obe.bagi_cpl(d), obe.bobot_sub(d), [c["kode"] for c in d["cpl"]]
+    f = lambda x: angka(x) if x else ""
+    data = [["Sub-CPMK"] + [f"{c} (%)" for c in cpl] + ["Bobot penilaian (%)", "Jumlah minggu"]]
+    data += [[k] + [f(bagi[k].get(c)) for c in cpl] + [angka(bs[k]), jumlah_minggu(d, k)] for k in bagi]
+    data.append(["Jumlah"] + [f(obe.bobot_cpl(d)[c]) for c in cpl] + [angka(sum(bs.values())), ""])
+    t = sel.add_table(len(data), len(data[0]))
+    t.style = "Table Grid"
+    for i, (baris, x) in enumerate(zip(t.rows, data)):
+        for j, (c, v) in enumerate(zip(baris.cells, x)):
+            word.isi(c, v, tebal=i in (0, len(data) - 1) or j == 0, tengah=j > 0, ukuran=8, latar=word.ABU if i == 0 else None)
+    sel.add_paragraph().paragraph_format.space_after = word.Pt(0)
+
+
+def kepala_rps(doc, d):
+    """Bagian identitas RPS, mengikuti RPS Model-1 di panduan Dikti hal. 117-118."""
     ins, mk = d["institusi"], d["mk"]
-    doc = word.dokumen(kaki(d, "RPS"), lanskap=True, ukuran=9)
-    word.judul(doc, "RENCANA PEMBELAJARAN SEMESTER (RPS)", ins.get("perguruan_tinggi", "").upper(),
-               f"{ins.get('fakultas', '')} | Program Studi {ins.get('prodi', '')} {ins.get('jenjang', '')}".strip())
-    word.tabel_data(doc, ["Mata Kuliah", "Kode", "Rumpun MK", "Bobot (sks)", "Semester", "Tanggal Penyusunan"],
-                    [[mk.get("nama"), mk.get("kode"), mk.get("rumpun"), teks_sks(d), mk.get("semester"), mk.get("tanggal")]],
-                    [6, 2.5, 4, 3, 2, 4], tengah=(1, 3, 4, 5))
-    word.tabel_data(doc, ["Pengembang RPS", "Koordinator Rumpun MK", "Ketua Program Studi"],
-                    [[[" ", " ", mk.get(k) or "(tanda tangan dan nama)"] for k in ("pengembang", "koordinator", "kaprodi")]],
-                    [1, 1, 1], tengah=(0, 1, 2))
-    doc.add_heading("Capaian Pembelajaran", 2)
-    word.tabel_data(doc, ["Kode", "CPL prodi yang dibebankan pada mata kuliah"],
-                    [[c["kode"], c["teks"]] for c in d["cpl"]], [1.6, 20])
-    if d.get("sumber_cpl"):
-        doc.add_paragraph(f"Sumber CPL: {d['sumber_cpl']}")
-    word.tabel_data(doc, ["Kode", "Capaian Pembelajaran Mata Kuliah (CPMK)", "Mendukung CPL", "Level", "Bobot (%)"],
-                    [[c["kode"], c["teks"], ", ".join(daftar(c["cpl"])), c.get("level", ""), angka(obe.bobot_cpmk(d)[c["kode"]])] for c in d["cpmk"]],
-                    [1.8, 14, 3, 1.5, 1.7], tengah=(2, 3, 4))
-    word.tabel_data(doc, ["Kode", "Kemampuan akhir tiap tahapan belajar (Sub-CPMK)", "CPMK", "Level", "Bobot (%)"],
-                    [[s["kode"], s["teks"], s["cpmk"], s.get("level", ""), angka(obe.bobot_sub(d)[s["kode"]])] for s in d["sub"]],
-                    [1.8, 14, 3, 1.5, 1.7], tengah=(2, 3, 4))
-    doc.add_heading("Korelasi CPMK terhadap Sub-CPMK", 3)
-    s2c = {s["kode"]: s["cpmk"] for s in d["sub"]}
-    matriks(doc, "CPMK", [c["kode"] for c in d["cpmk"]], list(s2c), lambda c, s: "✓" if s2c[s] == c else "")
-    doc.add_heading("Deskripsi, Bahan Kajian, dan Pustaka", 2)
+    t_sks, p_sks = obe.sks(d)
     pu, pp = d["pustaka"]["utama"], d["pustaka"]["pendukung"]
-    word.tabel_isian(doc, [
-        ("Deskripsi singkat", mk.get("deskripsi")), ("Bahan kajian", [f"{i}. {b}" for i, b in enumerate(daftar(d.get("bahan_kajian")), 1)]),
-        ("Pustaka utama", [f"[{i}] {p}" for i, p in enumerate(pu, 1)]),
-        ("Pustaka pendukung", [f"[{i}] {p}" for i, p in enumerate(pp, len(pu) + 1)]),
-        ("Media", [f"**Perangkat lunak:** {mk.get('media_lunak', '-')}", f"**Perangkat keras:** {mk.get('media_keras', '-')}", f"**Laman kuliah:** {mk.get('lms', '-')}"]),
-        ("Dosen pengampu", daftar(mk.get("pengampu"))), ("Mata kuliah prasyarat", mk.get("prasyarat") or "-")], lebar=(1, 5))
+    blok = [("CPL-PRODI yang dibebankan pada MK", [(c["kode"], c["teks"]) for c in d["cpl"]]),
+            ("Capaian Pembelajaran Mata Kuliah (CPMK)", [(c["kode"], f"{c['teks']} ({', '.join(daftar(c['cpl']))})") for c in d["cpmk"]]),
+            ("Kemampuan akhir tiap tahapan belajar (Sub-CPMK)", [(s["kode"], f"{teks_sub(s)} ({s['cpmk']})") for s in d["sub"]])]
+    bawah = [("Deskripsi Singkat MK", mk.get("deskripsi")),
+             ("Bahan Kajian: Materi pembelajaran", [f"{i}. {b}" for i, b in enumerate(daftar(d.get("bahan_kajian")), 1)]),
+             ("Pustaka", ["**Utama:**"] + [f"[{i}] {p}" for i, p in enumerate(pu, 1)] + (["**Pendukung:**"] if pp else [])
+              + [f"[{i}] {p}" for i, p in enumerate(pp, len(pu) + 1)]),
+             ("Dosen Pengampu", daftar(mk.get("pengampu"))), ("Matakuliah syarat", mk.get("prasyarat") or "-")]
+    awal_cp = 6
+    akhir_cp = awal_cp + sum(1 + len(x) for _, x in blok) + 2
+    t = word.tabel(doc, akhir_cp + len(bawah), 7, [3.6, 2.3, 6, 2.2, 2.2, 3, 3.6])
+    for r in t.rows:
+        word.atur_baris(r)
+    gab = lambda r, a, b: t.cell(r, a).merge(t.cell(r, b))
+    k = dict(tebal=True, tengah=True, ukuran=9, latar=word.ABU)
+    if ins.get("logo"):
+        p = t.cell(0, 0).paragraphs[0]
+        p.alignment = word.TENGAH
+        p.add_run().add_picture(ins["logo"], height=word.Cm(1.8))
+    else:
+        word.isi(t.cell(0, 0), "LOGO INSTITUSI", **k)
+    word.isi(gab(0, 1, 5), [ins.get("perguruan_tinggi", "").upper(), ins.get("fakultas", "").upper(), f"PROGRAM STUDI {ins.get('prodi', '')} {ins.get('jenjang', '')}".strip().upper()], **k)
+    word.isi(t.cell(0, 6), ["Kode Dokumen", mk.get("kode_dokumen", "")], **k)
+    word.isi(gab(1, 0, 6), "RENCANA PEMBELAJARAN SEMESTER", **k)
+    for a, b, x in ((0, 0, "MATA KULIAH (MK)"), (1, 1, "KODE"), (2, 2, "Rumpun MK"), (3, 4, "BOBOT (sks)"), (5, 5, "SEMESTER"), (6, 6, "Tgl Penyusunan")):
+        word.isi(gab(2, a, b), x, **k)
+    for i, x in enumerate((mk.get("nama"), mk.get("kode"), mk.get("rumpun"), f"T={angka(t_sks)}", f"P={angka(p_sks)}", mk.get("semester"), mk.get("tanggal"))):
+        word.isi(t.cell(3, i), x, tengah=True, ukuran=9)
+    word.isi(t.cell(4, 0).merge(t.cell(5, 0)), "OTORISASI / PENGESAHAN", tebal=True, ukuran=9)
+    for a, b, x, y in ((1, 2, "Dosen Pengembang RPS", "pengembang"), (3, 4, "Koordinator RMK", "koordinator"), (5, 6, "Ka PRODI", "kaprodi")):
+        word.isi(gab(4, a, b), x, **k)
+        word.isi(gab(5, a, b), [" ", " ", " ", mk.get(y) or "(tanda tangan dan nama)"], tengah=True, ukuran=9)
+    r = awal_cp
+    for jdl, isi_blok in blok:
+        word.isi(gab(r, 1, 6), jdl, tebal=True, ukuran=9, latar=word.ABU)
+        for i, (kode, teks) in enumerate(isi_blok, r + 1):
+            word.isi(t.cell(i, 1), kode, tebal=True, ukuran=9)
+            word.isi(gab(i, 2, 6), teks, ukuran=9)
+        r += 1 + len(isi_blok)
+    word.isi(gab(r, 1, 6), "Korelasi CPL terhadap Sub-CPMK", tebal=True, ukuran=9, latar=word.ABU)
+    korelasi(gab(r + 1, 1, 6), d)
+    word.isi(t.cell(awal_cp, 0).merge(t.cell(akhir_cp - 1, 0)), "Capaian Pembelajaran", tebal=True, ukuran=9)
+    for i, (jdl, x) in enumerate(bawah, akhir_cp):
+        word.isi(t.cell(i, 0), jdl, tebal=True, ukuran=9)
+        word.isi(gab(i, 1, 6), x, ukuran=9)
+    if d.get("sumber_cpl"):
+        doc.add_paragraph(f"Sumber CPL: {d['sumber_cpl']}").runs[0].font.size = word.Pt(8)
+
+
+def rps(d):
+    doc = word.dokumen(kaki(d, "RPS"), lanskap=True, ukuran=9)
+    kepala_rps(doc, d)
     doc.add_heading("Rencana Pembelajaran Mingguan", 2).paragraph_format.page_break_before = True
     tabel_mingguan(doc, d)
     w = d["waktu"]
-    p = doc.add_paragraph()
-    p.paragraph_format.space_before = word.Pt(6)
-    p.add_run(f"TM: tatap muka {w['tatap_muka']} menit, PT: penugasan terstruktur {w['terstruktur']} menit, BM: belajar mandiri {w['mandiri']} menit per sks per minggu. "
-              "Satu sks setara 45 jam per semester (Permendiktisaintek 39/2025 Pasal 15 ayat 6).").font.size = word.Pt(8)
-    doc.add_heading("Rencana Asesmen", 2)
+    catatan = CATATAN + [f"PB: proses belajar terbimbing {w['tatap_muka']} menit; PT: penugasan terstruktur {w['terstruktur']} menit; KM: kegiatan mandiri {w['mandiri']} menit, "
+                         "per sks per minggu. Satu sks setara 45 jam per semester (Permendiktisaintek 39/2025 Pasal 15 ayat 6)."]
+    doc.add_heading("Catatan", 3)
+    for i, x in enumerate(catatan, 1):
+        p = doc.add_paragraph()
+        p.paragraph_format.space_after = word.Pt(1)
+        p.add_run(f"{i}. {x}").font.size = word.Pt(8)
+    doc.add_heading("Rencana Asesmen", 2).paragraph_format.page_break_before = True
+    ases = obe.per_kode(d["asesmen"])
     word.tabel_data(doc, ["Kode", "Asesmen", "Bentuk", "Teknik dan instrumen", "Minggu", "Bobot (%)"],
                     [[a["kode"], a["nama"], a.get("bentuk"), a.get("teknik"), a.get("minggu"), angka(obe.bobot_asesmen(a))] for a in d["asesmen"]],
                     [1.5, 7, 3, 6, 1.6, 1.8], tengah=(4, 5))
     doc.add_heading("Sebaran bobot asesmen per Sub-CPMK (%)", 3)
-    ases = obe.per_kode(d["asesmen"])
-    matriks(doc, "Asesmen", list(ases), list(s2c), lambda a, s: ases[a]["bobot"].get(s, 0), jumlah=True)
+    matriks(doc, "Asesmen", list(ases), [s["kode"] for s in d["sub"]], lambda a, s: ases[a]["bobot"].get(s, 0), jumlah=True)
     return doc
 
 
@@ -251,16 +310,16 @@ def tugas(d):
         word.judul(doc, "RENCANA TUGAS MAHASISWA", d["institusi"].get("prodi", ""))
         kode_sub = [k for k, b in a["bobot"].items() if b]
         baris = [
-            ("Mata kuliah", f"{mk.get('nama')} ({mk.get('kode')}), {teks_sks(d)} sks, semester {mk.get('semester')}"),
-            ("Dosen pengampu", daftar(mk.get("pengampu"))), ("Bentuk tugas", a.get("bentuk")), ("Judul tugas", x["judul"]),
-            ("Sub-CPMK", [f"**{k}:** {sub[k]['teks']}" for k in kode_sub]), ("Deskripsi tugas", x.get("deskripsi")),
-            ("Metode pengerjaan", [f"{n}. {l}" for n, l in enumerate(daftar(x.get("metode")), 1)]),
-            ("Bentuk dan format luaran", x.get("luaran")),
-            ("Indikator, kriteria, bobot", [f"Bobot {angka(obe.bobot_asesmen(a))}% dari nilai akhir (" + ", ".join(f"{k} {angka(a['bobot'][k])}%" for k in kode_sub) + ")"]
+            ("MATA KULIAH", f"{mk.get('nama')} ({mk.get('kode')}), {teks_sks(d)} sks, semester {mk.get('semester')}"),
+            ("DOSEN PENGAMPU", daftar(mk.get("pengampu"))), ("METODE PENUGASAN", x.get("metode_penugasan") or a.get("bentuk")), ("JUDUL TUGAS", x["judul"]),
+            ("SUB CAPAIAN PEMBELAJARAN MATA KULIAH", [f"**{k}:** {teks_sub(sub[k])}" for k in kode_sub]), ("DESKRIPSI TUGAS", x.get("deskripsi")),
+            ("LANGKAH PENGERJAAN TUGAS", [f"{n}. {l}" for n, l in enumerate(daftar(x.get("metode")), 1)]),
+            ("BENTUK DAN FORMAT LUARAN", x.get("luaran")),
+            ("INDIKATOR, KRITERIA, DAN BOBOT PENILAIAN", [f"Bobot {angka(obe.bobot_asesmen(a))}% dari nilai akhir (" + ", ".join(f"{k} {angka(a['bobot'][k])}%" for k in kode_sub) + ")"]
              + ([f"Rubrik {x['rubrik']} di bawah"] if x.get("rubrik") else [])),
-            ("Jadwal pelaksanaan", x.get("jadwal") or f"Dikumpulkan minggu ke-{a.get('minggu')}"),
-            ("Pemakaian AI", x.get("aturan_ai")), ("Lain-lain", x.get("lain")),
-            ("Daftar rujukan", [f"[{p}] {daftar_pustaka(d)[int(p) - 1]}" for p in daftar(x.get("rujukan"))])]
+            ("JADWAL PELAKSANAAN", x.get("jadwal") or f"Dikumpulkan minggu ke-{a.get('minggu')}"),
+            ("LAIN-LAIN", daftar(x.get("lain")) + ([f"Pemakaian AI: {x['aturan_ai']}"] if x.get("aturan_ai") else [])),
+            ("DAFTAR RUJUKAN", [f"[{p}] {daftar_pustaka(d)[int(p) - 1]}" for p in daftar(x.get("rujukan"))])]
         word.tabel_isian(doc, [b for b in baris if b[1]])
         if x.get("rubrik"):
             doc.add_heading(f"Rubrik {x['rubrik']}: {rub[x['rubrik']]['nama']}", 3)

@@ -26,8 +26,7 @@
   "prasyarat": "Statistika dan Probabilitas; Pemrograman Python",
   "deskripsi": "Mata kuliah ini melatih mahasiswa menemukan pola yang berguna dari data. Mahasiswa merumuskan masalah, menyiapkan data, membangun aturan asosiasi, model klasifikasi, dan klaster, lalu menilai apakah hasilnya layak dipakai. Di akhir semester mahasiswa menyelesaikan satu proyek kelompok dengan data nyata.",
   "lms": "(alamat LMS)",
-  "media_lunak": "Python, Jupyter, scikit-learn, mlxtend",
-  "media_keras": "Laptop, proyektor"
+  "kode_dokumen": "RPS-CONTOH-01"
  },
  "sumber_cpl": "CONTOH buatan untuk peragaan plugin, bukan CPL prodi mana pun",
  "cpl": [
